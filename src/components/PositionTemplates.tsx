@@ -1,5 +1,6 @@
 import { useEditor } from '../hooks/useEditorStore';
 import { POSITION_TEMPLATES } from '../types';
+import { getFrameDimensions } from './DeviceFrameRenderer';
 import type { PositionTemplateId, ImageLayer } from '../types';
 import './PositionTemplates.css';
 
@@ -13,7 +14,22 @@ export function PositionTemplates() {
 
     const imageLayer = selectedLayer as ImageLayer;
     const { width: canvasWidth, height: canvasHeight } = canvasSettings;
-    const { width: imgWidth, height: imgHeight } = imageLayer.size;
+
+    // Determine visible dimensions (frame dimensions if framed, otherwise image size)
+    let visibleWidth: number;
+    let visibleHeight: number;
+
+    if (imageLayer.deviceFrame)
+    {
+      const frameDims = getFrameDimensions(imageLayer.deviceFrame);
+      visibleWidth = frameDims.width;
+      visibleHeight = frameDims.height;
+    } else
+    {
+      visibleWidth = imageLayer.size.width;
+      visibleHeight = imageLayer.size.height;
+    }
+
     const padding = 40; // Padding from edges for top/bottom/left/right positions
 
     let newPosition = { ...imageLayer.position };
@@ -23,36 +39,36 @@ export function PositionTemplates() {
     {
       case 'center':
         newPosition = {
-          x: Math.round((canvasWidth - imgWidth) / 2),
-          y: Math.round((canvasHeight - imgHeight) / 2),
+          x: Math.round((canvasWidth - visibleWidth) / 2),
+          y: Math.round((canvasHeight - visibleHeight) / 2),
         };
         break;
 
       case 'top-center':
         newPosition = {
-          x: Math.round((canvasWidth - imgWidth) / 2),
+          x: Math.round((canvasWidth - visibleWidth) / 2),
           y: padding,
         };
         break;
 
       case 'bottom-center':
         newPosition = {
-          x: Math.round((canvasWidth - imgWidth) / 2),
-          y: canvasHeight - imgHeight - padding,
+          x: Math.round((canvasWidth - visibleWidth) / 2),
+          y: canvasHeight - visibleHeight - padding,
         };
         break;
 
       case 'left-center':
         newPosition = {
           x: padding,
-          y: Math.round((canvasHeight - imgHeight) / 2),
+          y: Math.round((canvasHeight - visibleHeight) / 2),
         };
         break;
 
       case 'right-center':
         newPosition = {
-          x: canvasWidth - imgWidth - padding,
-          y: Math.round((canvasHeight - imgHeight) / 2),
+          x: canvasWidth - visibleWidth - padding,
+          y: Math.round((canvasHeight - visibleHeight) / 2),
         };
         break;
 

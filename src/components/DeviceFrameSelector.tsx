@@ -38,6 +38,8 @@ export function DeviceFrameSelector({ layer }: DeviceFrameSelectorProps) {
       color: config.defaultColor,
       shadowDepth: 20,
       scale: 1,
+      imageOffsetX: 0,
+      imageOffsetY: 0,
     };
 
     updateLayer(layer.id, { deviceFrame: newFrame });
@@ -61,6 +63,27 @@ export function DeviceFrameSelector({ layer }: DeviceFrameSelectorProps) {
     if (!currentFrame) return;
     updateLayer(layer.id, {
       deviceFrame: { ...currentFrame, scale },
+    });
+  };
+
+  const handleOffsetXChange = (imageOffsetX: number) => {
+    if (!currentFrame) return;
+    updateLayer(layer.id, {
+      deviceFrame: { ...currentFrame, imageOffsetX },
+    });
+  };
+
+  const handleOffsetYChange = (imageOffsetY: number) => {
+    if (!currentFrame) return;
+    updateLayer(layer.id, {
+      deviceFrame: { ...currentFrame, imageOffsetY },
+    });
+  };
+
+  const resetOffset = () => {
+    if (!currentFrame) return;
+    updateLayer(layer.id, {
+      deviceFrame: { ...currentFrame, imageOffsetX: 0, imageOffsetY: 0 },
     });
   };
 
@@ -141,6 +164,40 @@ export function DeviceFrameSelector({ layer }: DeviceFrameSelectorProps) {
               onChange={(e) => handleScaleChange(parseFloat(e.target.value))}
             />
           </div>
+
+          <div className="frame-option-row">
+            <div className="slider-header">
+              <label className="label">Image X Offset</label>
+              <span className="slider-value">{currentFrame.imageOffsetX ?? 0}%</span>
+            </div>
+            <input
+              type="range"
+              min={-100}
+              max={100}
+              step={1}
+              value={currentFrame.imageOffsetX ?? 0}
+              onChange={(e) => handleOffsetXChange(parseInt(e.target.value))}
+            />
+          </div>
+
+          <div className="frame-option-row">
+            <div className="slider-header">
+              <label className="label">Image Y Offset</label>
+              <span className="slider-value">{currentFrame.imageOffsetY ?? 0}%</span>
+            </div>
+            <input
+              type="range"
+              min={-100}
+              max={100}
+              step={1}
+              value={currentFrame.imageOffsetY ?? 0}
+              onChange={(e) => handleOffsetYChange(parseInt(e.target.value))}
+            />
+          </div>
+
+          <button className="btn btn-ghost btn-sm" onClick={resetOffset} style={{ marginBottom: 8 }}>
+            Reset Image Position
+          </button>
 
           <button className="remove-frame-btn" onClick={removeFrame}>
             Remove Frame

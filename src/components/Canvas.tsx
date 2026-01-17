@@ -257,82 +257,77 @@ function LayerRenderer({ layer, isSelected, onMouseDown, onResizeStart, isDraggi
   {
     const imageLayer = layer as ImageLayer;
 
-    const imageContent = (
-      <img
-        src={imageLayer.src}
-        alt={imageLayer.name}
-        style={{
-          width: imageLayer.size.width,
-          height: imageLayer.size.height,
-          display: 'block',
-          pointerEvents: 'none',
-        }}
-        draggable={false}
-      />
-    );
+    // If image has a device frame, render with the frame
+    if (imageLayer.deviceFrame)
+    {
+      return (
+        <div
+          className={`layer-item ${isSelected ? 'selected' : ''}`}
+          style={{
+            ...baseStyle,
+            overflow: 'visible',
+          }}
+          onMouseDown={onMouseDown}
+        >
+          <DeviceFrameRenderer
+            frame={imageLayer.deviceFrame}
+            imageSrc={imageLayer.src}
+            imageAlt={imageLayer.name}
+          />
+          {isSelected && (
+            <>
+              <div className="selection-border" />
+              {/* Resize handles */}
+              <div className="resize-handle resize-handle-n" onMouseDown={(e) => onResizeStart(e, imageLayer, 'n')} />
+              <div className="resize-handle resize-handle-s" onMouseDown={(e) => onResizeStart(e, imageLayer, 's')} />
+              <div className="resize-handle resize-handle-e" onMouseDown={(e) => onResizeStart(e, imageLayer, 'e')} />
+              <div className="resize-handle resize-handle-w" onMouseDown={(e) => onResizeStart(e, imageLayer, 'w')} />
+              <div className="resize-handle resize-handle-ne" onMouseDown={(e) => onResizeStart(e, imageLayer, 'ne')} />
+              <div className="resize-handle resize-handle-nw" onMouseDown={(e) => onResizeStart(e, imageLayer, 'nw')} />
+              <div className="resize-handle resize-handle-se" onMouseDown={(e) => onResizeStart(e, imageLayer, 'se')} />
+              <div className="resize-handle resize-handle-sw" onMouseDown={(e) => onResizeStart(e, imageLayer, 'sw')} />
+            </>
+          )}
+        </div>
+      );
+    }
 
-    const renderContent = imageLayer.deviceFrame ? (
-      <DeviceFrameRenderer
-        frame={imageLayer.deviceFrame}
-        imageWidth={imageLayer.size.width}
-        imageHeight={imageLayer.size.height}
-      >
-        {imageContent}
-      </DeviceFrameRenderer>
-    ) : (
-      imageContent
-    );
-
+    // Regular image without frame
     return (
       <div
         className={`layer-item ${isSelected ? 'selected' : ''}`}
         style={{
           ...baseStyle,
-          borderRadius: imageLayer.deviceFrame ? 0 : layer.borderRadius,
+          borderRadius: layer.borderRadius,
           overflow: 'hidden',
-          border: !imageLayer.deviceFrame && imageLayer.borderWidth > 0
+          border: imageLayer.borderWidth > 0
             ? `${imageLayer.borderWidth}px solid ${imageLayer.borderColor}`
             : undefined,
         }}
         onMouseDown={onMouseDown}
       >
-        {renderContent}
+        <img
+          src={imageLayer.src}
+          alt={imageLayer.name}
+          style={{
+            width: imageLayer.size.width,
+            height: imageLayer.size.height,
+            display: 'block',
+            pointerEvents: 'none',
+          }}
+          draggable={false}
+        />
         {isSelected && (
           <>
-            <div className="selection-border" style={{ borderRadius: imageLayer.deviceFrame ? 0 : layer.borderRadius }} />
-            {/* Resize handles */}
-            <div
-              className="resize-handle resize-handle-n"
-              onMouseDown={(e) => onResizeStart(e, imageLayer, 'n')}
-            />
-            <div
-              className="resize-handle resize-handle-s"
-              onMouseDown={(e) => onResizeStart(e, imageLayer, 's')}
-            />
-            <div
-              className="resize-handle resize-handle-e"
-              onMouseDown={(e) => onResizeStart(e, imageLayer, 'e')}
-            />
-            <div
-              className="resize-handle resize-handle-w"
-              onMouseDown={(e) => onResizeStart(e, imageLayer, 'w')}
-            />
-            <div
-              className="resize-handle resize-handle-ne"
-              onMouseDown={(e) => onResizeStart(e, imageLayer, 'ne')}
-            />
-            <div
-              className="resize-handle resize-handle-nw"
-              onMouseDown={(e) => onResizeStart(e, imageLayer, 'nw')}
-            />
-            <div
-              className="resize-handle resize-handle-se"
-              onMouseDown={(e) => onResizeStart(e, imageLayer, 'se')}
-            />
-            <div
-              className="resize-handle resize-handle-sw"
-              onMouseDown={(e) => onResizeStart(e, imageLayer, 'sw')}
-            />
+            <div className="selection-border" style={{ borderRadius: layer.borderRadius }} />
+            <div className="resize-handle resize-handle-n" onMouseDown={(e) => onResizeStart(e, imageLayer, 'n')} />
+            <div className="resize-handle resize-handle-s" onMouseDown={(e) => onResizeStart(e, imageLayer, 's')} />
+            <div className="resize-handle resize-handle-e" onMouseDown={(e) => onResizeStart(e, imageLayer, 'e')} />
+            <div className="resize-handle resize-handle-w" onMouseDown={(e) => onResizeStart(e, imageLayer, 'w')} />
+            <div className="resize-handle resize-handle-ne" onMouseDown={(e) => onResizeStart(e, imageLayer, 'ne')} />
+            <div className="resize-handle resize-handle-nw" onMouseDown={(e) => onResizeStart(e, imageLayer, 'nw')} />
+            <div className="resize-handle resize-handle-se" onMouseDown={(e) => onResizeStart(e, imageLayer, 'se')} />
+            <div className="resize-handle resize-handle-sw" onMouseDown={(e) => onResizeStart(e, imageLayer, 'sw')} />
           </>
         )}
       </div>

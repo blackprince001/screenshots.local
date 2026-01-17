@@ -131,4 +131,6 @@ export interface DeviceFrame {
   color?: string;
   shadowDepth: number;
   scale: number;
+  imageOffsetX: number;  // Horizontal offset of image within frame (percentage, -100 to 100)
+  imageOffsetY: number;  // Vertical offset of image within frame (percentage, -100 to 100)
 }
