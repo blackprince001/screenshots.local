@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { useEditor } from '../hooks/useEditorStore';
+import { DeviceFrameRenderer } from './DeviceFrameRenderer';
 import type { Layer, ImageLayer, TextLayer } from '../types';
 import './Canvas.css';
 
@@ -255,33 +256,50 @@ function LayerRenderer({ layer, isSelected, onMouseDown, onResizeStart, isDraggi
   if (layer.type === 'image')
   {
     const imageLayer = layer as ImageLayer;
+
+    const imageContent = (
+      <img
+        src={imageLayer.src}
+        alt={imageLayer.name}
+        style={{
+          width: imageLayer.size.width,
+          height: imageLayer.size.height,
+          display: 'block',
+          pointerEvents: 'none',
+        }}
+        draggable={false}
+      />
+    );
+
+    const renderContent = imageLayer.deviceFrame ? (
+      <DeviceFrameRenderer
+        frame={imageLayer.deviceFrame}
+        imageWidth={imageLayer.size.width}
+        imageHeight={imageLayer.size.height}
+      >
+        {imageContent}
+      </DeviceFrameRenderer>
+    ) : (
+      imageContent
+    );
+
     return (
       <div
         className={`layer-item ${isSelected ? 'selected' : ''}`}
         style={{
           ...baseStyle,
-          borderRadius: layer.borderRadius,
+          borderRadius: imageLayer.deviceFrame ? 0 : layer.borderRadius,
           overflow: 'hidden',
-          border: imageLayer.borderWidth > 0
+          border: !imageLayer.deviceFrame && imageLayer.borderWidth > 0
             ? `${imageLayer.borderWidth}px solid ${imageLayer.borderColor}`
             : undefined,
         }}
         onMouseDown={onMouseDown}
       >
-        <img
-          src={imageLayer.src}
-          alt={imageLayer.name}
-          style={{
-            width: imageLayer.size.width,
-            height: imageLayer.size.height,
-            display: 'block',
-            pointerEvents: 'none',
-          }}
-          draggable={false}
-        />
+        {renderContent}
         {isSelected && (
           <>
-            <div className="selection-border" style={{ borderRadius: layer.borderRadius }} />
+            <div className="selection-border" style={{ borderRadius: imageLayer.deviceFrame ? 0 : layer.borderRadius }} />
             {/* Resize handles */}
             <div
               className="resize-handle resize-handle-n"

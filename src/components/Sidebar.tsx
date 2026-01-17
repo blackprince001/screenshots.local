@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { useEditor } from '../hooks/useEditorStore';
+import { PositionTemplates } from './PositionTemplates';
 import './Sidebar.css';
 
 export function Sidebar() {
@@ -13,6 +14,7 @@ export function Sidebar() {
       </div>
       <div className="sidebar-content">
         <ImageUpload />
+        <PositionTemplates />
         <AddTextButton />
         <CanvasSizeSelector />
         <BackgroundColorPicker />
@@ -117,7 +119,7 @@ function CanvasSizeSelector() {
           <button
             key={preset.name}
             className={`preset-btn ${canvasSettings.width === preset.width &&
-                canvasSettings.height === preset.height ? 'active' : ''
+              canvasSettings.height === preset.height ? 'active' : ''
               }`}
             onClick={() => {
               setCanvasSize(preset.width, preset.height);

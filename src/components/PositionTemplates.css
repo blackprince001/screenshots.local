@@ -1,0 +1,57 @@
+.position-templates {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.position-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #e0e0e0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 12px;
+}
+
+.position-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.position-btn:active {
+  transform: translateY(0);
+}
+
+.position-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.position-btn .icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.position-btn .label {
+  font-size: 10px;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.position-templates-empty {
+  text-align: center;
+  padding: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+}

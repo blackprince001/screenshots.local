@@ -27,6 +27,7 @@ export interface ImageLayer extends BaseLayer {
   originalSize: Size;
   borderWidth: number;
   borderColor: string;
+  deviceFrame?: DeviceFrame;
 }
 
 export interface TextLayer extends BaseLayer {
@@ -85,3 +86,49 @@ export const FONT_OPTIONS = [
   'Verdana',
   'Trebuchet MS',
 ] as const;
+
+// Position Templates
+export type PositionTemplateId =
+  | 'center'
+  | 'top-center'
+  | 'bottom-center'
+  | 'left-center'
+  | 'right-center'
+  | 'fill'
+  | 'fit';
+
+export interface PositionTemplate {
+  id: PositionTemplateId;
+  name: string;
+  icon: string;
+  description: string;
+}
+
+export const POSITION_TEMPLATES: PositionTemplate[] = [
+  { id: 'center', name: 'Center', icon: '⊕', description: 'Center horizontally and vertically' },
+  { id: 'top-center', name: 'Top', icon: '⬆', description: 'Centered at top' },
+  { id: 'bottom-center', name: 'Bottom', icon: '⬇', description: 'Centered at bottom' },
+  { id: 'left-center', name: 'Left', icon: '⬅', description: 'Centered on left' },
+  { id: 'right-center', name: 'Right', icon: '➡', description: 'Centered on right' },
+  { id: 'fill', name: 'Fill', icon: '⛶', description: 'Scale to fill canvas' },
+  { id: 'fit', name: 'Fit', icon: '⊡', description: 'Scale to fit within canvas' },
+];
+
+// Device Frames
+export type DeviceFrameType =
+  | 'iphone-15-pro'
+  | 'iphone-15'
+  | 'android-phone'
+  | 'ipad'
+  | 'macbook'
+  | 'browser-light'
+  | 'browser-dark'
+  | 'window-macos'
+  | 'window-windows';
+
+export interface DeviceFrame {
+  type: DeviceFrameType;
+  color?: string;
+  shadowDepth: number;
+  scale: number;
+}

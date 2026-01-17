@@ -1,4 +1,5 @@
 import { useEditor } from '../hooks/useEditorStore';
+import { DeviceFrameSelector } from './DeviceFrameSelector';
 import type { ImageLayer, TextLayer } from '../types';
 import { FONT_OPTIONS } from '../types';
 import './PropertiesPanel.css';
@@ -28,7 +29,10 @@ export function PropertiesPanel() {
         <CommonProperties layer={selectedLayer} updateLayer={updateLayer} />
 
         {selectedLayer.type === 'image' && (
-          <ImageProperties layer={selectedLayer as ImageLayer} updateLayer={updateLayer} />
+          <>
+            <ImageProperties layer={selectedLayer as ImageLayer} updateLayer={updateLayer} />
+            <DeviceFrameSelector layer={selectedLayer as ImageLayer} />
+          </>
         )}
 
         {selectedLayer.type === 'text' && (
